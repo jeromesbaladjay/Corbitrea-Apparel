@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Independent streetwear. Built different. Worn everyday. Explore the latest collection and lookbook.">
+  <title>FORM / STREETWEAR — Built Different</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#090909;--white:#f5f5f2;--muted:#a5a5a1;--line:rgba(255,255,255,.2);--font-display:'Oswald',Impact,sans-serif;--font-body:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--white);color:var(--black);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+    body.menu-open{overflow:hidden}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px; /* space above and below */
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.logo img {
+  width: 120px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+.header {
+  min-height: 90px;
+  align-items: center;
+}
+.footer-brand .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.footer-brand .logo img {
+  width: 150px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    .topline{height:30px;background:var(--black);color:#ddd;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+    .header{height:76px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;background:var(--white);position:sticky;top:0;z-index:20;border-bottom:1px solid #dededb}
+    .logo{font:700 30px/.9 var(--font-display);letter-spacing:-.045em}
+    .logo span{font:500 9px var(--font-body);letter-spacing:.25em;display:block;margin-top:5px}
+    .nav{display:flex;align-items:center;gap:34px}
+    .nav a,.nav-cta{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .nav a:not(.nav-cta){position:relative}
+    .nav a:not(.nav-cta):after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:1px;background:currentColor;transition:width .25s}
+    .nav a:hover:after{width:100%}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--black);color:white;border:1px solid var(--black);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:background .25s,color .25s}
+    .nav-cta:hover,.button:hover{background:transparent;color:var(--black)}
+    .menu-toggle{display:none;background:none;border:0;padding:10px;font-size:10px;letter-spacing:.15em;font-weight:700}
+    .hero{background:var(--black);color:white;min-height:680px;display:grid;grid-template-columns:1.02fr .98fr;position:relative;overflow:hidden}
+    .hero-copy{padding:9vw 4vw 7vw 9vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+    .eyebrow{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    h1,h2,h3,p{margin-top:0}
+    .hero h1{font:600 clamp(64px,9vw,142px)/.84 var(--font-display);letter-spacing:-.045em;margin:26px 0 24px;text-transform:uppercase}
+    .hero h1 span{display:block;color:#8d8d89}
+    .hero-copy p{max-width:360px;color:#bcbcb8;font-size:12px;line-height:1.8;margin-bottom:30px}
+    .button-light{background:var(--white);border-color:var(--white);color:var(--black)}
+    .button-light:hover{color:white;border-color:white}
+    .hero-visual{min-height:680px;position:relative}
+    .hero-visual img{object-position:center 32%;filter:grayscale(100%)}
+    .hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909 0%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.2),transparent 35%)}
+    .hero-index{position:absolute;bottom:32px;right:34px;z-index:2;font:500 11px var(--font-display);letter-spacing:.2em;color:#fff}
+    .vertical-note{position:absolute;left:5vw;bottom:35px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:.25em;color:#888;text-transform:uppercase}
+    .ticker{background:#dcdcd8;overflow:hidden;white-space:nowrap;padding:17px 0;border-bottom:1px solid #c9c9c5}
+    .ticker-track{display:inline-block;animation:marquee 28s linear infinite;font:500 18px var(--font-display);letter-spacing:.16em}
+    .ticker-track span{padding:0 34px}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .section{padding:110px 7vw}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:38px}
+    .section-kicker{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#4d4d49;font-weight:700;margin-bottom:13px}
+    .section-title{font:600 clamp(42px,6vw,82px)/.92 var(--font-display);letter-spacing:-.025em;text-transform:uppercase;margin:0}
+    .section-note{font-size:11px;line-height:1.7;color:#50504c;max-width:250px;margin:0}
+    .collections{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    .collection-card{position:relative;min-height:490px;overflow:hidden;background:#d5d5d1;color:white}
+    .collection-card.small{min-height:490px}
+    .collection-card img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .collection-card:hover img,.look-card:hover img{transform:scale(1.045)}
+    .collection-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 58%)}
+    .collection-info{position:absolute;z-index:1;left:28px;right:28px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between}
+    .collection-info small{font-size:9px;letter-spacing:.2em}
+    .collection-info h3{font:500 clamp(30px,4vw,52px)/.95 var(--font-display);margin:8px 0 0}
+    .arrow{width:42px;height:42px;border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:20px;transition:background .2s,color .2s}
+    .collection-card:hover .arrow{background:white;color:black}
+    .lookbook{background:var(--black);color:white;padding-top:105px;padding-bottom:120px}
+    .lookbook .section-note{color:#c2c2be}
+    .look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(105px,11vw,145px);grid-auto-flow:row;gap:12px;align-items:stretch}
+    .look-card{position:relative;overflow:hidden;background:#222;min-width:0;min-height:0;height:100%;aspect-ratio:auto;grid-row:span 2}
+    .look-card img{display:block;width:100%;height:100%;object-fit:cover;filter:none;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .look-card.tall{grid-row:span 3;aspect-ratio:auto}
+    .look-card.wide{grid-column:span 1}
+    .look-caption{position:absolute;left:14px;bottom:13px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:white;text-shadow:0 2px 10px rgba(0,0,0,.95),0 1px 2px #000}
+    .lookbook-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#aaa}
+    .manifesto{display:grid;grid-template-columns:.85fr 1.15fr;gap:8vw;align-items:center}
+    .manifesto-image{height:570px;overflow:hidden;background:#ddd}
+    .manifesto-image img{filter:none}
+    .manifesto-copy h2{font:600 clamp(56px,8vw,112px)/.85 var(--font-display);letter-spacing:-.04em;margin:20px 0 28px}
+    .manifesto-copy p{font-size:12px;line-height:1.9;color:#454541;max-width:440px}
+    .manifesto-copy .signature{font:500 13px var(--font-display);letter-spacing:.18em;margin-top:34px}
+    .social{background:#e5e5e1;padding:85px 7vw}
+    .social-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .social h2{font:600 clamp(42px,6vw,76px)/.9 var(--font-display);margin:12px 0 0}
+    .social p{font-size:11px;color:#454541;line-height:1.7;max-width:300px;margin:0}
+    .footer{background:var(--black);color:white;padding:65px 7vw 25px}
+    .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:65px}
+    .footer-brand .logo{font-size:42px}
+    .footer-brand p{color:#888;font-size:11px;line-height:1.8;max-width:280px;margin-top:20px}
+    .footer-label{font-size:9px;letter-spacing:.22em;color:#777;text-transform:uppercase;margin-bottom:18px}
+    .footer-links{display:flex;flex-direction:column;gap:13px;font-size:11px;color:#ddd}
+    .footer-links a:hover{color:#999}
+    .footer-bottom{border-top:1px solid #333;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    @media(max-width:850px){
+      .header{height:68px;padding:0 5vw}.nav{gap:18px}.nav a{font-size:9px}.nav-cta{padding:0 14px;min-height:42px}
+      .hero{min-height:590px;grid-template-columns:1fr .8fr}.hero-copy{padding:80px 3vw 80px 7vw}.hero-visual{min-height:590px}
+      .section{padding:85px 5vw}.collection-card,.collection-card.small{min-height:400px}
+      .look-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(100px,13vw,135px);gap:10px}
+      .manifesto{gap:5vw}.manifesto-image{height:480px}
+    }
+    @media(max-width:620px){
+      .topline{font-size:8px}.header{height:64px}.logo{font-size:26px}
+      .menu-toggle{display:block}.nav{position:fixed;inset:64px 0 0;background:var(--black);color:white;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:12vh 9vw;gap:28px;transform:translateX(100%);transition:transform .35s ease}
+      .nav.open{transform:translateX(0)}.nav a{font-size:18px}.nav-cta{font-size:10px;align-self:flex-start;margin-top:10px}
+      .hero{display:flex;flex-direction:column-reverse;min-height:0}.hero-visual{height:430px;min-height:0}.hero-visual:after{background:linear-gradient(0deg,#090909 0%,transparent 35%)}
+      .hero-copy{padding:40px 7vw 70px}.hero h1{font-size:clamp(64px,17vw,100px);margin:18px 0}.hero-copy p{font-size:11px}.vertical-note{display:none}.hero-index{bottom:18px;right:20px}
+      .ticker{padding:13px 0}.ticker-track{font-size:15px}
+      .section{padding:70px 6vw}.section-head{display:block;margin-bottom:25px}.section-note{margin-top:15px}
+      .collections{grid-template-columns:1fr;gap:12px}.collection-card,.collection-card.small{min-height:430px}
+      .lookbook{padding-top:72px;padding-bottom:80px}.look-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(78px,22vw,112px);gap:9px}
+      .look-card{grid-row:span 2;aspect-ratio:auto;min-height:0}.look-card.tall{grid-row:span 3;aspect-ratio:auto}.look-card.wide{grid-column:auto}.look-caption{left:9px;right:7px;bottom:9px;font-size:7px;letter-spacing:.12em;line-height:1.35}
+      .lookbook-bottom{align-items:flex-start;flex-direction:column;gap:12px;line-height:1.6}
+      .manifesto{grid-template-columns:1fr;gap:32px}.manifesto-image{height:440px}.manifesto-copy h2{font-size:clamp(64px,17vw,100px)}
+      .social-inner{align-items:flex-start;flex-direction:column}.social{padding:65px 6vw}
+      .footer{padding:55px 6vw 22px}.footer-top{grid-template-columns:1fr 1fr;gap:35px 20px;padding-bottom:45px}.footer-brand{grid-column:span 2}
+      .footer-bottom{flex-direction:column;gap:10px}
+    }
+    @media(max-width:380px){.look-grid{grid-auto-rows:78px;gap:7px}.look-card.tall{grid-row:span 3}.look-caption{font-size:6px;letter-spacing:.08em}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="topline">corbitrea_apparel EST 2026</div>
+<header class="header">
+  <a class="logo" href="#home" aria-label="FORM home">
+    <img src="Logo.png" alt="FORM STREETWEAR DEPT.">
+  </a>
+
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+    MENU +
+  </button>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-cta social-link" href="#contact">Message Us ↗</a>
+  </nav>
+</header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">New season / 2026 collection</div>
+        <h1>Built<br>Different<span>. Worn<br>Everyday.</span></h1>
+        <p>Redefining everyday streetwear through confidence, simplicity, and individuality. Find your form. Make it yours.</p>
+        <div><a class="button button-light social-link" href="#contact">Explore the collection&nbsp; ↗</a></div>
+      </div>
+      <div class="hero-visual">
+        <img src="DL.webp" alt="Streetwear model in a minimalist urban fashion editorial">
+       
+      </div>
+
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NO RULES. JUST BOLD.</span>✳<span>BUILT DIFFERENT.</span>✳<span>EVERYDAY UNIFORM.</span>✳<span>NO RULES. JUST BOLD.</span>✳<span>BUILT DIFFERENT.</span>✳<span>EVERYDAY UNIFORM.</span>✳</div></div>
+
+    <section class="section" id="collections">
+      <div class="section-head reveal">
+        <div><div class="section-kicker">01 / The collection</div><h2 class="section-title">Wear your<br>own rules.</h2></div>
+        <p class="section-note">A closer look at the pieces that define the everyday rotation. Explore the latest drops through our social pages.</p>
+      </div>
+      <div class="collections">
+        <a class="collection-card reveal social-link" href="#contact" aria-label="Explore the essentials collection">
+          <img src="Black.webp" alt="Monochrome streetwear editorial featuring a model">
+          <div class="collection-info"><div><small>01 / COLOR</small><h3>BLACK</h3></div><span class="arrow">↗</span></div>
+        </a>
+        <a class="collection-card small reveal social-link" href="#contact" aria-label="Explore the new season collection">
+          <img src="Red.webp" alt="Fashion model in an editorial portrait">
+          <div class="collection-info"><div><small>02 / COLOR</small><h3>RED</h3></div><span class="arrow">↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section lookbook" id="lookbook">
+      <div class="section-head reveal">
+        <div><div class="section-kicker">02 / Visual stories</div><h2 class="section-title">The lookbook.</h2></div>
+        <p class="section-note">Not just what you wear. It's how you carry it. A visual journal of streetwear, attitude, and everyday expression.</p>
+      </div>
+      <div class="look-grid">
+        <div class="look-card reveal"><img src="R1.jpg" alt="Editorial fashion portrait"><span class="look-caption">corbitrea_apparel</span></div>
+        <div class="look-card tall reveal"><img src="B2.webp" alt="Editorial fashion portrait"><span class="look-caption">corbitrea_apparel</span></div>
+        <div class="look-card reveal"><img src="R2.jpg" alt="Streetwear styling portrait"><span class="look-caption">corbitrea_apparel</span></div>
+        <div class="look-card tall reveal"><img src="B1.webp" alt="Color fashion portrait"><span class="look-caption">corbitrea_apparel</span></div>
+        <div class="look-card tall reveal"><img src="B3.webp" alt="Contemporary streetwear portrait"><span class="look-caption">corbitrea_apparel</span></div>
+        <div class="look-card reveal"><img src="R3.jpg" alt="Editorial portrait"><span class="look-caption">corbitrea_apparel</span></div>
+      </div>
+      <div class="lookbook-bottom"><span>corbitrea_apparel / 2026</span><span>More stories coming soon&nbsp; ↗</span></div>
+    </section>
+
+    <section class="section manifesto" id="about">
+      <div class="manifesto-image reveal"><img src="Apparel.jpg" alt="Fashion editorial portrait in a contemporary streetwear look"></div>
+      <div class="manifesto-copy reveal">
+        <div class="section-kicker">The mindset</div>
+        <h2>No rules.</h2>
+        <p>We believe personal style has no uniform and no permission slip. FORM is built around the people who move with intention, express without asking, and make the everyday their own.</p>
+        <p>Simple silhouettes. Strong presence. Streetwear made to live in.</p>
+        <div class="signature">corbitrea_apparel</div>
+      </div>
+    </section>
+
+    <section class="social" id="contact">
+      <div class="social-inner reveal">
+        <div><div class="section-kicker">Stay connected</div><h2>Find your next<br>everyday fit.</h2></div>
+        <div><p>See the latest drops, ask about sizes, and message us directly. No checkout on this site — just real conversations and good fits.</p><br><a class="button social-link" href="#" target="_blank" rel="noopener">Message us to order&nbsp; ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+
+<footer class="footer">
+  <div class="footer-top">
+
+    <div class="footer-brand">
+      <a class="logo" href="#home" aria-label="FORM home">
+        <img src="Logo.jpeg" alt="FORM STREETWEAR DEPT.">
+      </a>
+      <p>Independent streetwear for everyday movement. Built different. Worn your way.</p>
+    </div>
+
+    <div>
+      <div class="footer-label">Explore</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#about">Our story</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-label">Connect</div>
+      <div class="footer-links">
+        <a class="facebook-link" href="#" target="_blank" rel="noopener">Facebook ↗</a>
+        <a class="instagram-link" href="#" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="messenger-link" href="#" target="_blank" rel="noopener">Messenger ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 FORM STREETWEAR. ALL RIGHTS RESERVED.</span>
+    <span>BUILT DIFFERENT. WORN EVERYDAY.</span>
+  </div>
+</footer>
+
+
+  <script>
+    // Replace these with your official social links before publishing.
+    const BRAND_LINKS = {
+      facebook: "https://www.facebook.com/YOUR_PAGE",
+      instagram: "https://www.instagram.com/YOUR_USERNAME/",
+      messenger: "https://m.me/YOUR_PAGE_USERNAME"
+    };
+
+    document.querySelectorAll(".social-link").forEach(link => {
+      link.href = BRAND_LINKS.messenger;
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+    document.querySelectorAll(".facebook-link").forEach(link => link.href = BRAND_LINKS.facebook);
+    document.querySelectorAll(".instagram-link").forEach(link => link.href = BRAND_LINKS.instagram);
+    document.querySelectorAll(".messenger-link").forEach(link => link.href = BRAND_LINKS.messenger);
+
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav");
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "CLOSE −" : "MENU +";
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "MENU +";
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
