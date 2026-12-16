@@ -236,6 +236,16 @@
     .card-cta .circle{width:48px;height:48px;border:1.5px solid #fff;display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .4s var(--ease-out),border-color .3s}
     .card:hover .circle{background:var(--signal);border-color:var(--signal);transform:rotate(45deg)}
     .card.red:hover .circle{background:#fff;color:var(--ink);border-color:#fff}
+    .card.white .chip i{background:#fff;border-color:#fff}
+    .card.white:hover .circle{background:#fff;color:var(--ink);border-color:#fff}
+    /* Three colour tiles sit side by side on tablet/desktop; they stack on phones (rules below 760px) */
+    @media (min-width:761px){
+      .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .card h3{font-size:clamp(44px,6.2vw,120px)}
+    }
+    @media (min-width:761px) and (max-width:1100px){
+      .card-cta span:first-child{display:none}
+    }
 
     /* Lookbook */
     .lookbook{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -356,6 +366,7 @@
       .look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .look:nth-child(3n+2),.look:nth-child(3n+3){margin-top:0}
       .look:nth-child(even){margin-top:clamp(20px,8vw,44px)}
+      .look:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
       .look-caption{font-size:8px;letter-spacing:.12em}
       .look-plus{display:none}
       .lookbook-bottom{flex-direction:column;align-items:flex-start;gap:10px}
@@ -417,9 +428,8 @@
       <a class="nav-link" href="#contact">Contact</a>
       <a class="btn social-link" href="#contact">Message us <span class="arr" aria-hidden="true">&#8599;</span></a>
       <div class="nav-foot">
-        <a class="facebook-link" href="#https://www.facebook.com/rhoi.andreiy.de.guzman.2024" target="_blank" rel="noopener">Facebook</a>
+        <a class="facebook-link" href="https://www.facebook.com/rhoi.andreiy.de.guzman.2024" target="_blank" rel="noopener">Facebook</a>
         <a class="instagram-link" href="https://www.instagram.com/corbitrea_apparel/" target="_blank" rel="noopener">Instagram</a>
-        <a class="messenger-link" href="https://www.facebook.com/rhoi.andreiy.de.guzman.2024" target="_blank" rel="noopener">Messenger</a>
       </div>
     </nav>
   </header>
@@ -488,6 +498,14 @@
             <span class="card-cta"><span>View drop</span><span class="circle" aria-hidden="true">&#8599;</span></span>
           </div>
         </a>
+        <a class="card white reveal social-link" href="#contact" style="--d:.25s" aria-label="Explore the white collection">
+          <img src="White.jpeg" alt="Fashion model in a clean white streetwear look" loading="lazy" decoding="async">
+          <div class="card-top"><span class="chip"><i></i>03 / Color</span></div>
+          <div class="card-bottom">
+            <h3>White</h3>
+            <span class="card-cta"><span>View drop</span><span class="circle" aria-hidden="true">&#8599;</span></span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -502,12 +520,15 @@
       </div>
 
       <div class="look-grid">
-        <button type="button" class="look reveal" data-lb aria-label="Open look 01"><img src="R1.jpg" alt="Editorial fashion portrait" loading="lazy" decoding="async"><span class="look-no">01</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
-        <button type="button" class="look reveal" data-lb style="--d:.1s" aria-label="Open look 02"><img src="B2.webp" alt="Editorial fashion portrait" loading="lazy" decoding="async"><span class="look-no">02</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
-        <button type="button" class="look reveal" data-lb style="--d:.2s" aria-label="Open look 03"><img src="R2.jpg" alt="Streetwear styling portrait" loading="lazy" decoding="async"><span class="look-no">03</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
-        <button type="button" class="look reveal" data-lb aria-label="Open look 04"><img src="B1.webp" alt="Color fashion portrait" loading="lazy" decoding="async"><span class="look-no">04</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
-        <button type="button" class="look reveal" data-lb style="--d:.1s" aria-label="Open look 05"><img src="B3.webp" alt="Contemporary streetwear portrait" loading="lazy" decoding="async"><span class="look-no">05</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
-        <button type="button" class="look reveal" data-lb style="--d:.2s" aria-label="Open look 06"><img src="R3.jpg" alt="Editorial portrait" loading="lazy" decoding="async"><span class="look-no">06</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb aria-label="Open look 01"><img src="R2.jpg" alt="Editorial fashion portrait" loading="lazy" decoding="async"><span class="look-no">01</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.1s" aria-label="Open look 02"><img src="R1.jpg" alt="Editorial fashion portrait" loading="lazy" decoding="async"><span class="look-no">02</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.2s" aria-label="Open look 03"><img src="R3.jpg" alt="Streetwear styling portrait" loading="lazy" decoding="async"><span class="look-no">03</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb aria-label="Open look 04"><img src="B3.webp" alt="Color fashion portrait" loading="lazy" decoding="async"><span class="look-no">04</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.1s" aria-label="Open look 05"><img src="B1.webp" alt="Contemporary streetwear portrait" loading="lazy" decoding="async"><span class="look-no">05</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.2s" aria-label="Open look 06"><img src="B2.webp" alt="Editorial portrait" loading="lazy" decoding="async"><span class="look-no">06</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb aria-label="Open look 07"><img src="W1.jpg" alt="White streetwear editorial portrait" loading="lazy" decoding="async"><span class="look-no">07</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.1s" aria-label="Open look 08"><img src="W2.jpg" alt="White streetwear styling portrait" loading="lazy" decoding="async"><span class="look-no">08</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
+        <button type="button" class="look reveal" data-lb style="--d:.2s" aria-label="Open look 09"><img src="W3.jpg" alt="White streetwear fashion portrait" loading="lazy" decoding="async"><span class="look-no">09</span><span class="look-plus" aria-hidden="true">+</span><span class="look-caption"><span>corbitrea_apparel</span><span>2026</span></span></button>
       </div>
 
       <div class="lookbook-bottom mono reveal"><span>corbitrea_apparel / 2026</span><span>More stories coming soon &#8599;</span></div>
@@ -580,9 +601,8 @@
       <div>
         <div class="footer-label">Connect</div>
         <div class="footer-links">
-          <a class="facebook-link" href="#" target="_blank" rel="noopener">Facebook</a>
-          <a class="instagram-link" href="#" target="_blank" rel="noopener">Instagram</a>
-          <a class="messenger-link" href="#" target="_blank" rel="noopener">Messenger</a>
+          <a class="facebook-link" href="https://www.facebook.com/rhoi.andreiy.de.guzman.2024" target="_blank" rel="noopener">Facebook</a>
+          <a class="instagram-link" href="https://www.instagram.com/corbitrea_apparel/" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </div>
@@ -594,7 +614,7 @@
 
   <!-- LIGHTBOX -->
   <dialog class="lightbox" id="lightbox" aria-label="Lookbook viewer">
-    <div class="lb-bar mono"><span class="lb-count">01 / 06</span><button type="button" class="lb-btn lb-close" aria-label="Close viewer">&#10005;</button></div>
+    <div class="lb-bar mono"><span class="lb-count">01 / 09</span><button type="button" class="lb-btn lb-close" aria-label="Close viewer">&#10005;</button></div>
     <div class="lb-stage">
       <button type="button" class="lb-btn lb-prev" aria-label="Previous image">&#8592;</button>
       <img class="lb-img" src="" alt="">
@@ -604,21 +624,19 @@
   </dialog>
 
   <script>
-    // Replace these with your official social links before publishing.
     const BRAND_LINKS = {
-      facebook: "https://www.facebook.com/YOUR_PAGE",
-      instagram: "https://www.instagram.com/YOUR_USERNAME/",
-      messenger: "https://m.me/YOUR_PAGE_USERNAME"
+      facebook: "https://www.facebook.com/rhoi.andreiy.de.guzman.2024",
+      instagram: "https://www.instagram.com/corbitrea_apparel/"
     };
 
+    // "Message us" / "View drop" buttons open the Facebook page
     document.querySelectorAll(".social-link").forEach(link => {
-      link.href = BRAND_LINKS.messenger;
+      link.href = BRAND_LINKS.facebook;
       link.target = "_blank";
       link.rel = "noopener";
     });
     document.querySelectorAll(".facebook-link").forEach(l => l.href = BRAND_LINKS.facebook);
     document.querySelectorAll(".instagram-link").forEach(l => l.href = BRAND_LINKS.instagram);
-    document.querySelectorAll(".messenger-link").forEach(l => l.href = BRAND_LINKS.messenger);
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const header = document.getElementById("header");
